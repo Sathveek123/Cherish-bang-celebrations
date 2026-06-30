@@ -227,6 +227,7 @@ export default function ServicesGrid() {
 
         {/* Services Grid (desktop) / Carousel (mobile) */}
         <motion.div
+          key={activeTab}
           variants={containerVariants}
           initial="hidden"
           whileInView="show"
