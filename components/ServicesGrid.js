@@ -403,6 +403,7 @@ export default function ServicesGrid() {
           border-radius: 30px;
           cursor: pointer;
           position: relative;
+          z-index: 1;
           transition: color 0.3s ease;
           outline: none;
           white-space: nowrap;
