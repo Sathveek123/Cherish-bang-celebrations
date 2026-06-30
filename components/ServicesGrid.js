@@ -253,7 +253,7 @@ export default function ServicesGrid() {
                       src={svc.image}
                       alt={svc.title}
                       fill
-                      sizes="(max-width: 768px) 33vw, (max-width: 1200px) 50vw, 25vw"
+                      sizes="(max-width: 768px) 85vw, (max-width: 1200px) 50vw, 33vw"
                       style={{ objectFit: "cover" }}
                       className="svc-card-img"
                     />
@@ -423,11 +423,11 @@ export default function ServicesGrid() {
           box-shadow: 0 4px 10px rgba(242, 200, 121, 0.25);
         }
 
-        /* Services Grid Layout (Desktop 4 Columns) */
+        /* Services Grid Layout (Desktop 3 Columns) */
         .services-grid {
           display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 24px;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 28px;
         }
 
         .svc-card-wrapper {
@@ -491,7 +491,7 @@ export default function ServicesGrid() {
 
         /* Text Footer (30%) */
         .svc-footer-content {
-          padding: 20px;
+          padding: 24px 20px;
           display: flex;
           flex-direction: column;
           flex-grow: 1;
@@ -728,61 +728,70 @@ export default function ServicesGrid() {
           }
         }
 
-        /* Mobile Image Gallery Grid (3 columns, square ratio) */
+        /* Mobile Snap Scroll Restored exactly as before */
         @media (max-width: 640px) {
           .services-grid {
-            display: grid !important;
-            grid-template-columns: repeat(3, 1fr) !important;
-            gap: 8px !important;
-            padding: 0 !important;
+            display: flex !important;
+            flex-direction: row !important;
+            overflow-x: auto !important;
+            scroll-snap-type: x mandatory !important;
+            gap: 16px !important;
+            padding: 10px 4px 30px !important;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+          }
+
+          .services-grid::-webkit-scrollbar {
+            display: none;
           }
 
           .svc-card-wrapper {
-            min-width: unset !important;
-            max-width: unset !important;
+            min-width: 82vw !important;
+            max-width: 82vw !important;
+            scroll-snap-align: center !important;
           }
 
           .svc-card {
             border: 1px solid #ecdfd5;
-            border-radius: 6px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(61, 31, 51, 0.05);
           }
 
           .svc-img-box {
-            aspect-ratio: 1/1 !important; /* Square gallery-style aspect ratio */
+            aspect-ratio: 4/5 !important; 
           }
 
           .svc-tag-pill {
-            display: none !important; /* Hide badge to keep it clean */
+            display: block !important;
           }
 
           .svc-footer-content {
-            padding: 8px !important;
-            text-align: center;
+            padding: 20px !important;
+            text-align: left;
           }
 
           .svc-title {
-            font-size: 0.72rem !important;
-            margin-bottom: 2px !important;
+            font-size: 1.15rem !important;
+            margin-bottom: 8px !important;
             font-weight: 700 !important;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            white-space: normal;
+            overflow: visible;
+            text-overflow: clip;
           }
 
           .svc-desc {
-            display: none !important; /* Hide long description to fit gallery grid */
+            display: block !important;
           }
 
           .svc-footer-price-row {
-            border-top: none !important;
-            padding-top: 0 !important;
-            justify-content: center !important;
-            margin-top: 0 !important;
+            border-top: 1px solid #f7ede4 !important;
+            padding-top: 12px !important;
+            justify-content: flex-end !important;
+            margin-top: auto !important;
           }
 
           .price-val, .price-badge-quote {
-            font-size: 0.65rem !important;
+            font-size: 0.88rem !important;
           }
 
           .filters-container {
