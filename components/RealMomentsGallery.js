@@ -238,8 +238,19 @@ export default function RealMomentsGallery() {
             {filteredItems.map((item, index) => {
               // Row span calculation based on masonry tag
               let rowSpan = "span 31"; // normal
-              if (item.span === "tall") rowSpan = "span 42";
-              if (item.span === "short") rowSpan = "span 21";
+              let cardHeight = 310;
+              if (item.span === "tall") {
+                rowSpan = "span 42";
+                cardHeight = 420;
+              }
+              if (item.span === "short") {
+                rowSpan = "span 21";
+                cardHeight = 210;
+              }
+              if (item.span === "wide") {
+                rowSpan = "span 31";
+                cardHeight = 310;
+              }
 
               return (
                 <motion.div
@@ -250,7 +261,7 @@ export default function RealMomentsGallery() {
                   transition={{ duration: 0.4 }}
                   key={item.id}
                   className={`gallery-item ${item.span}`}
-                  style={{ gridRow: rowSpan }}
+                  style={{ gridRow: rowSpan, height: `${cardHeight}px` }}
                   onClick={() => setSelectedPhoto(item)}
                 >
                   <div className="item-inner-frame">
